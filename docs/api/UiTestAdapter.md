@@ -1,12 +1,16 @@
 # UiTestAdapter
 
-See [rendered presentation parts](presentation-parts.md) for optional mappings for fields, checkables, input frames, button focus, cards, tables, feedback, progress, upload, temporal pickers and menu icons.
+See [rendered presentation parts](presentation-parts.md) for optional mappings for fields, checkables, input frames, button focus, cards, tables, feedback, progress, indicators, upload, temporal pickers and menu icons.
 
 Public type from `@uninterface/testing/playwright`.
 
 Versioned backend mapping with `version: 1`, `select(control: Locator): UiSelectTestParts`, and `checkbox(control: Locator): Locator`. Mappings identify parts without acting or rewriting assertions. See the [mapping contract](../adapter-contract.md). Verify ownership, pointer actionability and state against real rendered views, including teleports.
 
 Optional `field(control: Locator): Promise<UiFieldTestParts>` maps one field editor's painted label, label pointer target, surface and required decorations. The supplying backends implement it; other adapters may omit it if field inspection is not used. Calling field inspection without a mapping throws. See [UiFieldTestParts](UiFieldTestParts.md).
+
+Optional `indicator(indicator: Locator): UiIndicatorTestParts` maps the live
+visual marker and its painted surface within the supplied indicator.
+[Indicator mapping contract](../adapter-contract.md#indicator-inspection)
 
 Optional `modal(dialog: Locator): UiModalTestParts` maps one rendered
 `UiModal` to its own body and optional actions region. Calling modal

@@ -18,6 +18,7 @@ assertions.
 | `tableBody(table)` | `UiTableBodyTestParts` | `body` is the row host or the native region that also owns empty content. `scrollSurface` identifies the active row scroll surface. `emptyState` and `errorState` identify the table’s empty and initial failure content. |
 | `feedbackItem(item)` | `UiFeedbackItemTestParts` | `content` receives keyboard focus and `surface` paints the feedback item. They can be the same element. |
 | `progressBar(bar)` | `UiProgressBarTestParts` | `track` is the painted track and `fill` is the active fill or moving segment. |
+| `indicator(indicator)` | [UiIndicatorTestParts](UiIndicatorTestParts.md) | `marker` carries the visible dot or count. `surface` paints the marker. |
 | `uploadRegion(region)` | `Promise<UiUploadRegionTestParts>` | `surface` is the upload region’s painted surface. `chooser` is the actual keyboard/pointer target. `chooserFocus` is a [FocusPaint](browser-presentation.md) descriptor for the current state. Resolve it again after a transition to recovery. |
 | `temporalPicker(picker)` | `UiTemporalPickerTestParts` | `dateInput` and `timeInput` identify native date or time editors when present. `day(isoDate)` maps one rendered calendar day by its ISO date. `timeSegment(unit)` maps an hour, minute or second editor when rendered separately. |
 | `menuEntryIcon(entry)` | `UiMenuEntryIconTestParts` | `icon` is the rendered artwork. `column` is the part that reserves space even for a row without artwork. |

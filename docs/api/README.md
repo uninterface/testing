@@ -4,7 +4,7 @@
 
 - [createUiTest](createUiTest.md) — function.
 - [clickUiFieldLabel](clickUiFieldLabel.md) — function.
-- [Rendered presentation parts](presentation-parts.md) — cards, fields, tables, feedback, progress, uploads, temporal pickers and menu icons.
+- [Rendered presentation parts](presentation-parts.md) — cards, fields, tables, feedback, progress, indicators, uploads, temporal pickers and menu icons.
 - [Browser presentation helpers](browser-presentation.md) — animation settling and visible focus paint.
 - [UiTest](UiTest.md) — type.
 - [UiTestTarget](UiTestTarget.md) — type.
@@ -19,6 +19,7 @@
 - [UiTableBodyTestParts](UiTableBodyTestParts.md)
 - [UiFeedbackItemTestParts](UiFeedbackItemTestParts.md)
 - [UiProgressBarTestParts](UiProgressBarTestParts.md)
+- [UiIndicatorTestParts](UiIndicatorTestParts.md)
 - [UiUploadRegionTestParts](UiUploadRegionTestParts.md)
 - [UiTemporalPickerTestParts](UiTemporalPickerTestParts.md)
 - [UiMenuEntryIconTestParts](UiMenuEntryIconTestParts.md)

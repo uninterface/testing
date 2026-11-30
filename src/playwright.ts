@@ -108,6 +108,11 @@ export interface UiProgressBarTestParts<Part = Locator> {
   fill: Part
 }
 
+export interface UiIndicatorTestParts {
+  marker: Locator
+  surface: Locator
+}
+
 export interface UiUploadRegionTestParts {
   surface: Locator
   chooser: Locator
@@ -171,6 +176,7 @@ export interface UiTestAdapter {
   tableBody?(table: Locator): UiTableBodyTestParts
   feedbackItem?(item: Locator): UiFeedbackItemTestParts
   progressBar?(bar: Locator): UiProgressBarTestParts
+  indicator?(indicator: Locator): UiIndicatorTestParts
   uploadRegion?(
     region: Locator,
   ): UiUploadRegionTestParts | Promise<UiUploadRegionTestParts>
@@ -391,6 +397,7 @@ export interface UiTest {
   tableBody(table: Locator): UiTableBodyTestParts
   feedbackItem(item: Locator): UiFeedbackItemTestParts
   progressBar(bar: Locator): UiProgressBarTestParts
+  indicator(indicator: Locator): UiIndicatorTestParts
   uploadRegion(region: Locator): Promise<UiUploadRegionTestParts>
   temporalPicker(picker: Locator): UiTemporalPickerTestParts
   menuEntryIcon(entry: Locator): UiMenuEntryIconTestParts
@@ -642,6 +649,11 @@ export function createUiTest(page: Page, adapter: UiTestAdapter): UiTest {
         if (!adapter.progressBar)
           throw new Error('This backend does not supply progress bar mappings.')
         return adapter.progressBar(target)
+      },
+      indicator(target) {
+        if (!adapter.indicator)
+          throw new Error('This backend does not supply indicator mappings.')
+        return adapter.indicator(target)
       },
       async uploadRegion(target) {
         if (!adapter.uploadRegion)

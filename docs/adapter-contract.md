@@ -72,6 +72,16 @@ locator stays scoped to that instance even when a child popup is teleported.
 The harness requires one visible panel. Tests own geometry, hit-testing and
 dismissal assertions.
 
+## Indicator inspection
+
+The optional `indicator(indicator)` mapping accepts an authored locator for
+`UiIndicator` and returns its actual rendered `marker` and painted `surface`.
+Scope both locators to the supplied indicator. The marker carries the visible
+dot or count and its accessibility attributes. The surface may be the marker
+itself or a nested toolkit element that paints it. When the marker is omitted,
+the locators match nothing. The shared test owns visibility, text, alignment
+and interaction assertions.
+
 ## Table header inspection
 
 `columnHeaderParts(header)` maps the rendered caption and the actual sort

@@ -6,6 +6,10 @@ The harness exposes `within(scope: Locator): UiTest`, `select(target: UiTestTarg
 
 `field(control: Locator): Promise<UiFieldTestParts>` resolves presentation parts for an existing semantic editor. Call again after changing label strategies. The backend supplies locations; the caller supplies assertions. See [UiFieldTestParts](UiFieldTestParts.md).
 
+`indicator(indicator: Locator): UiIndicatorTestParts` maps an indicator
+identified by an authored locator to its rendered marker and painted surface.
+Calling it without an adapter mapping throws. See [UiIndicatorTestParts](UiIndicatorTestParts.md).
+
 `modal(dialog: Locator): Promise<UiModalTestParts>` resolves the body and
 actions region of one rendered `UiModal`. Find the dialog by its accessible
 name or a test ID. Assert the actions you expect to render in the returned
