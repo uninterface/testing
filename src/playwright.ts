@@ -42,6 +42,8 @@ export interface UiSelectTestParts {
   kind: 'native' | 'composite'
   trigger: Locator
   selection: Locator
+  /** The control exposes the canonical selected label as its input value. */
+  selectedLabelInValue?: boolean
   popup(): Promise<Locator>
 }
 
@@ -321,8 +323,9 @@ export interface UiSelectTest {
   popupSurface(): Promise<Locator>
   /** Rendered candidates, including disabled status options where used. */
   candidates(): Promise<Locator>
-  choose(choice: { key: string }): Promise<void>
+  choose(choice: { key: string; verifyLabel?: boolean }): Promise<void>
   expectLabel(label: string): Promise<void>
+  expectAccessibleSelectedLabel(label: string): Promise<void>
   expectSourceState(state: UiSelectSourceState): Promise<void>
   expectLoading(label?: string): Promise<void>
   expectStatus(
@@ -942,17 +945,29 @@ export function createUiTest(page: Page, adapter: UiTestAdapter): UiTest {
           popupSurface,
           candidates,
           expectLabel,
-          async choose({ key }) {
+          async expectAccessibleSelectedLabel(label) {
+            const view = await resolve()
+            if (view.kind === 'native') await expectLabel(label)
+            else if (view.selectedLabelInValue)
+              await expect(control).toHaveValue(label)
+            else
+              await expect(control).toHaveAccessibleDescription(
+                new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+              )
+          },
+          async choose({ key, verifyLabel = true }) {
             const view = await resolve()
             await expect(control).toBeEnabled()
             if (view.kind === 'native') {
               const option = control.locator(`option${attribute('value', key)}`)
               await expect(option).not.toHaveAttribute('hidden', '')
               await expect(option).toBeEnabled()
-              const label = (await option.textContent())!.trim()
+              const label = verifyLabel
+                ? (await option.textContent())!.trim()
+                : undefined
               await control.selectOption(key)
               await expect(control).toHaveValue(key)
-              await expectLabel(label)
+              if (label !== undefined) await expectLabel(label)
             } else {
               const options = await candidates()
               const marker = attribute('data-uninterface-key', key)
@@ -964,10 +979,12 @@ export function createUiTest(page: Page, adapter: UiTestAdapter): UiTest {
                 `UiSelect candidate key ${JSON.stringify(key)} must identify one rendered option`,
               ).toHaveCount(1)
               await expect(option).toBeEnabled()
-              const label = (await option.innerText()).trim()
+              const label = verifyLabel
+                ? (await option.innerText()).trim()
+                : undefined
               await option.click()
               await expect(control).toHaveAttribute('aria-expanded', 'false')
-              await expectLabel(label)
+              if (label !== undefined) await expectLabel(label)
             }
           },
           async expectSourceState(state) {
