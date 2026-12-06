@@ -29,6 +29,10 @@ Optional `columnHeaders(table: Locator): Locator` maps the rendered column heade
 
 Optional `choice(group, key, kind)` resolves `{ control, target }` for one radio or checkbox option. The control is the semantic state/keyboard target; target receives real pointer clicks. Mapping belongs to the backend; missing mappings fail explicitly. It must not select by duplicated labels, change model state or repair focus.
 
+Optional `treeCheckbox(row)` resolves `{ control, target }` for the row's own checkbox. The shared harness exposes the same mapping as `uiTest.treeCheckbox(row)`.
+
+Optional `treeDisclosure(row)` returns the pointer target of the row's own disclosure control.
+
 Optional `multiSelect(control)` asynchronously returns UiMultiSelectTestParts, mapping the picker and explicit clear action. The shared harness owns multiple-selection operations.
 
 Optional `stepSkipReason(step, { browserName, viewportWidth })` returns a nonempty reason for an accepted exception to a named browser test step. Return `undefined` for other step IDs and environments. The test owns the step ID and must explicitly opt in by querying it. See the [adapter contract](../adapter-contract.md#browser-test-step-exceptions).

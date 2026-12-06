@@ -40,6 +40,10 @@ elements and leaves event dispatch and assertions to the shared harness and test
 
 The mapping supplies the real pointer target for an already discovered semantic checkbox. Usually this is the input or ARIA checkbox itself; a native label can be the pointer target when the input has no clickable area. Disabled/checked observations always use the semantic control. The harness checks availability, clicks only when a change is necessary, then observes checked state.
 
+The optional `treeCheckbox(row)` mapping returns the semantic `control` and real pointer `target` for a tree item's own checkbox. Keep the mapping scoped to the row and exclude descendant tree items. Both locators match nothing when the row has no checkbox.
+
+The optional `treeDisclosure(row)` mapping returns the real pointer target for an expandable row's own disclosure. Keep child-row targets outside the mapping.
+
 ## Field presentation inspection
 
 The optional `field(control)` mapping accepts the semantic editor and returns [UiFieldTestParts](api/UiFieldTestParts.md): its active label, control surface and required-decoration locations. All supplied backends implement it. The shared harness rejects missing mappings and ambiguous labels/surfaces; mappings must not filter out defects to manufacture success.

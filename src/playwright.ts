@@ -163,6 +163,8 @@ export interface UiTestAdapter {
   select(control: Locator): UiSelectTestParts
   multiSelect?(control: Locator): Promise<UiMultiSelectTestParts>
   checkbox(control: Locator): Locator
+  treeCheckbox?(row: Locator): { control: Locator; target: Locator }
+  treeDisclosure?(row: Locator): Locator
   choice?(
     group: Locator,
     key: string,
@@ -215,6 +217,13 @@ export type UiSelectSourceState =
 /** Native controls need no toolkit-specific mapping. */
 export const uiNativeTestAdapter: UiTestAdapter = {
   version: 1,
+  treeCheckbox(row) {
+    const control = row.locator(':scope > input[type="checkbox"]')
+    return { control, target: control }
+  },
+  treeDisclosure(row) {
+    return row.locator(':scope > .ui-tree-disclosure')
+  },
   tableHeaderSeparator(table) {
     return {
       elements: table.locator(':scope > thead > tr:last-child > th'),
@@ -410,6 +419,8 @@ export interface UiTest {
   select(target: UiTestTarget): UiSelectTest
   multiSelect(target: UiTestTarget): UiMultiSelectTest
   checkbox(target: UiTestTarget): UiCheckboxTest
+  treeCheckbox(row: Locator): { control: Locator; target: Locator }
+  treeDisclosure(row: Locator): Locator
   radioGroup(target: UiTestTarget): UiChoiceGroupTest
   checkboxGroup(target: UiTestTarget): UiChoiceGroupTest
 }
@@ -477,6 +488,20 @@ export function createUiTest(page: Page, adapter: UiTestAdapter): UiTest {
       }
     }
     return {
+      treeCheckbox(row) {
+        if (!adapter.treeCheckbox)
+          throw new Error(
+            'This backend does not supply tree checkbox mappings.',
+          )
+        return adapter.treeCheckbox(row)
+      },
+      treeDisclosure(row) {
+        if (!adapter.treeDisclosure)
+          throw new Error(
+            'This backend does not supply tree disclosure mappings.',
+          )
+        return adapter.treeDisclosure(row)
+      },
       stepSkipReason: (step, context) =>
         adapter.stepSkipReason?.(step, context),
       radioGroup: (target) => choiceGroup(target, 'radio'),
