@@ -417,6 +417,7 @@ export interface UiTest {
   popover(dialog: Locator): UiPopoverTest
   menu(surface: Locator): UiMenuTest
   select(target: UiTestTarget): UiSelectTest
+  choosePageSize(target: UiTestTarget, size: number): Promise<void>
   multiSelect(target: UiTestTarget): UiMultiSelectTest
   checkbox(target: UiTestTarget): UiCheckboxTest
   treeCheckbox(row: Locator): { control: Locator; target: Locator }
@@ -487,7 +488,15 @@ export function createUiTest(page: Page, adapter: UiTestAdapter): UiTest {
         },
       }
     }
-    return {
+    const ui: UiTest = {
+      async choosePageSize(target, size) {
+        const control = find(target, 'combobox')
+        await expect(control).toBeEnabled()
+        const key = String(size)
+        if (await control.evaluate((node) => node instanceof HTMLSelectElement))
+          await control.selectOption(key)
+        else await ui.select(control).choose({ key, verifyLabel: false })
+      },
       treeCheckbox(row) {
         if (!adapter.treeCheckbox)
           throw new Error(
@@ -1060,6 +1069,7 @@ export function createUiTest(page: Page, adapter: UiTestAdapter): UiTest {
         }
       },
     }
+    return ui
   }
   return scoped(page)
 }

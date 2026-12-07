@@ -4,6 +4,8 @@ Public type from `@uninterface/testing/playwright`.
 
 The harness exposes `within(scope: Locator): UiTest`, `select(target: UiTestTarget): UiSelectTest` and `checkbox(target: UiTestTarget): UiCheckboxTest`. Scope applies to initial discovery, and popup ownership survives teleporting. The backend must identify actual parts. Verify that operating one repeated editor leaves the other unchanged.
 
+`choosePageSize(target: UiTestTarget, size: number): Promise<void>` chooses a numeric option in a rendered `UiPaginatorSizeSelect`. Identify the control by its accessible name or by a locator to its combobox. The operation handles both native controls and mapped composite pickers. Assert the requested page size and resulting read separately.
+
 `treeCheckbox(row)` returns the row's checkbox `control` and pointer `target` through the backend adapter. The row is the rendered tree item, and descendant rows have their own mappings.
 
 `treeDisclosure(row)` returns the pointer target of the rendered row's disclosure control.
