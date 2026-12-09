@@ -46,7 +46,7 @@ The optional `treeDisclosure(row)` mapping returns the real pointer target for a
 
 ## Field presentation inspection
 
-The optional `field(control)` mapping accepts the semantic editor and returns [UiFieldTestParts](api/UiFieldTestParts.md): its active label, control surface and required-decoration locations. All supplied backends implement it. The shared harness rejects missing mappings and ambiguous labels/surfaces; mappings must not filter out defects to manufacture success.
+The optional `field(control)` mapping accepts the semantic editor and returns [`UiFieldTestParts`](api/UiFieldTestParts.md): its active label, control surface and required-decoration locations. All supplied backends implement it. The shared harness rejects missing mappings and ambiguous labels/surfaces; mappings must not filter out defects to manufacture success.
 
 Map the actual presented label rather than an inactive toolkit copy. In hidden mode, retain the associated visually hidden label. Exclude feedback from the control surface. Required-decoration mappings include every explicit annotation element and all hosts whose before/after pseudo-elements can supply a required asterisk. Presence follows rendered elements and computed content, not props or expected strategy values. Generated-content hosts can remain present while their marker is disabled. Backend-owned marker-position tests must also check native default placement; the portable `yes` request does not mandate a universal prefix or suffix.
 
@@ -56,7 +56,7 @@ Resolve again after strategy changes. Shared tests retain accessible-name, avail
 
 ## Modal region inspection
 
-The optional `modal(dialog)` mapping returns [UiModalTestParts](api/UiModalTestParts.md)
+The optional `modal(dialog)` mapping returns [`UiModalTestParts`](api/UiModalTestParts.md)
 for one rendered `UiModal`. Identify the named body region and the actual
 region that hosts `#actions` or `#footer`. The body may contain its own
 scrolling descendants. The actions locator may be empty when the modal
@@ -140,7 +140,7 @@ checks must run for every backend that declares the capability.
 ## File input presentation
 
 The selected backend's testing entry can export `browserControlParts` using
-[BrowserControlParts](api/BrowserControlParts.md). Its file input mappings
+[`BrowserControlParts`](api/BrowserControlParts.md). Its file input mappings
 identify the chooser, displayed filename, Clear action, frame, and keyboard
 focus paint on the rendered component. The shared suite owns the file
 selection, keyboard actions, geometry and focus expectations. It can mount the

@@ -3,6 +3,30 @@
 Use `ui.popover(dialog).surface()` after opening a `UiPopover`. Find the
 dialog by its accessible name or a test ID.
 
+## API
+
+### Import
+
+```ts
+import type { UiPopoverTest } from '@uninterface/testing/playwright'
+```
+
+### Declaration
+
+```ts
+export interface UiPopoverTest {
+  surface(): Promise<Locator>
+}
+```
+
+### Fields
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `surface` | `() => Promise<Locator>` | Resolve the rendered panel of the open popover. |
+
+## Usage
+
 ```ts
 const dialog = page.getByRole('dialog', { name: 'Filters', exact: true })
 const panel = await ui.popover(dialog).surface()

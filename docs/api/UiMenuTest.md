@@ -1,4 +1,4 @@
-# Command-menu lookup
+# UiMenuTest
 
 `ui.menu(surface).entry({ key })` locates a command, checkbox item, radio item,
 or submenu trigger by the exact key supplied to the entry control. Disabled
@@ -9,7 +9,33 @@ including a separate surface for a submenu. Groups belong to their parent
 menu. Each lookup excludes entries owned by another menu, including nested
 surfaces. The test supplies the action and expected outcome.
 
-## Playwright
+## API
+
+### Import
+
+```ts
+import type { UiMenuTest } from '@uninterface/testing/playwright'
+```
+
+### Declaration
+
+```ts
+export interface UiMenuTest {
+  entry(target: { key: string }): Locator
+  popup(): Promise<Locator>
+}
+```
+
+### Fields
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `entry` | `(target: { key: string }) => Locator` | Locate a rendered command by its key. |
+| `popup` | `() => Promise<Locator>` | Resolve the owned popup surface. |
+
+## Command-menu lookup
+
+### Playwright
 
 `UiMenuTest.entry({ key: string }): Locator` returns a Playwright locator
 for the accessible entry. An absent entry matches nothing. Actions retain
@@ -30,11 +56,11 @@ open submenu whose bounds you need. It requires a backend popup mapping and
 fails if the mapping does not resolve exactly one box. Inline root menus have
 no floating box. `entry()` also works on inline menus.
 
-## Mounted DOM
+### Mounted DOM
 
-`UiDomMenuTest.entry({ key: string }): HTMLElement | null` returns the current
-entry element or `null` when absent. Duplicate matches throw. The fixture
-supplies the rendered `role="menu"` element and settles updates after actions.
+The [`UiDomMenuTest`](dom.md#uidommenutest) lookup returns the current entry
+or `null` when absent. Duplicate matches throw. The fixture supplies the
+rendered `role="menu"` element and settles updates after actions.
 
 ```js
 const commands = ui.menu(surface)

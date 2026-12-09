@@ -18,8 +18,9 @@ Start the application server or configure Playwright's `webServer`. Set
 backend in the running application and in the Playwright process. This example
 uses `@uninterface/backend` as the selected backend's package alias.
 
-In your test directory, create `fixtures.ts`. Choose the native adapter for a
-backend with native select and checkbox controls, such as Plain.
+In your test directory, create `fixtures.ts`. Use the selected backend's test adapter when it
+supplies mappings for the controls under test. For native HTML select and checkbox controls,
+the generic `uiNativeTestAdapter` also works. The fixture below shows that native case.
 
 ```ts
 import { test as base } from '@playwright/test'
@@ -46,6 +47,10 @@ mappings. For a Playwright process running directly on Node.js, the backend
 adapter must resolve to JavaScript. Keep adapter selection in test setup so
 business specs can run against the same scenarios across backends. See the
 [native adapter contract](api/uiNativeTestAdapter.md).
+
+The standalone example includes a complete application, spec and fixture. The test selects
+a category by its business key, saves the record and checks the stored result. The fixture
+loads the selected backend's adapter. [Try the Uninterface testing harness](https://github.com/uninterface/example/blob/main/docs/testing.md#try-the-uninterface-testing-harness)
 
 ## Set up a mounted fixture
 

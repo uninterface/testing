@@ -1,7 +1,32 @@
 # UiModalTestParts
 
-Public type from `@uninterface/testing/playwright`. Use it through
-`await ui.modal(dialog)` after opening a `UiModal`.
+Rendered modal regions returned by `await ui.modal(dialog)` after opening a `UiModal`.
+
+## API
+
+### Import
+
+```ts
+import type { UiModalTestParts } from '@uninterface/testing/playwright'
+```
+
+### Declaration
+
+```ts
+export interface UiModalTestParts {
+  body: Locator
+  actions: Locator
+}
+```
+
+### Fields
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `body` | `Locator` | Locate the dialog's own body region. |
+| `actions` | `Locator` | Locate the footer's action region. Matches nothing when omitted. |
+
+## Usage
 
 - `body: Locator` identifies the modal’s named body region. In content-scroll
   mode, a descendant can own scrolling inside that region.

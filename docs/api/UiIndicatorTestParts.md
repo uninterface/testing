@@ -1,12 +1,32 @@
 # UiIndicatorTestParts
 
-Public type from `@uninterface/testing/playwright`, returned by
-`ui.indicator(indicator)`.
+Rendered marker and surface returned by `ui.indicator(indicator)`.
 
-| Member | Rendered part |
-| --- | --- |
-| `marker: Locator` | The visual dot or count. Inspect count text and accessibility attributes here. |
-| `surface: Locator` | The element that paints the dot or count. Use its bounds for alignment checks. |
+## API
+
+### Import
+
+```ts
+import type { UiIndicatorTestParts } from '@uninterface/testing/playwright'
+```
+
+### Declaration
+
+```ts
+export interface UiIndicatorTestParts {
+  marker: Locator
+  surface: Locator
+}
+```
+
+### Fields
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `marker` | `Locator` | Locate the dot or count. Inspect count text and accessibility attributes here. |
+| `surface` | `Locator` | Locate the painted surface. Use its bounds for alignment checks. |
+
+## Usage
 
 Both locators resolve against the live indicator. They match nothing when the
 indicator omits the marker. Use a visibility assertion for hidden states.
